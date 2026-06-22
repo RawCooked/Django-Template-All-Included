@@ -1,0 +1,11 @@
+Hi {{ user.full_name|default:user.email }},
+
+Welcome to Bare Bones!
+
+Please verify your email by visiting the link below (valid 24h):
+
+{{ verify_url }}
+
+If you didn't sign up, ignore this email.
+
+— The Bare Bones Team

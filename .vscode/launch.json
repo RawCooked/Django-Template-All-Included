@@ -1,0 +1,38 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Django: Run Dev Server",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/manage.py",
+            "args": ["runserver", "0.0.0.0:8000"],
+            "django": true,
+            "justMyCode": false,
+            "env": {
+                "DJANGO_SETTINGS_MODULE": "config.settings.dev"
+            }
+        },
+        {
+            "name": "Pytest: Current File",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "pytest",
+            "args": ["${file}", "-vv"],
+            "justMyCode": false,
+            "env": {
+                "DJANGO_SETTINGS_MODULE": "config.settings.test"
+            }
+        },
+        {
+            "name": "Pytest: All",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "pytest",
+            "justMyCode": false,
+            "env": {
+                "DJANGO_SETTINGS_MODULE": "config.settings.test"
+            }
+        }
+    ]
+}
