@@ -57,9 +57,16 @@ def setup_env() -> None:
         ok("SECRET_KEY generated")
 
 
+# Local apps whose migrations must always be generated. `makemigrations` with
+# no app labels silently SKIPS any app that lacks a migrations/ package, so we
+# name them explicitly — otherwise their tables (e.g. users_user) are never
+# created and later migrations that depend on the swappable user model crash.
+LOCAL_APPS = ("users", "authentication", "common")
+
+
 def run_migrations() -> None:
     step("Running migrations")
-    manage("makemigrations", "--noinput")
+    manage("makemigrations", *LOCAL_APPS, "--noinput")
     manage("migrate", "--noinput")
 
 

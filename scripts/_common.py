@@ -11,6 +11,14 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 PYTHON = sys.executable
 
+# The scripts print Unicode (box-drawing, ✓, ▸). On Windows the default console
+# encoding is cp1252, which raises UnicodeEncodeError as soon as output is piped
+# or redirected. Force UTF-8 so setup runs seamlessly in any terminal.
+for _stream in (sys.stdout, sys.stderr):
+    reconfigure = getattr(_stream, "reconfigure", None)
+    if reconfigure is not None:
+        reconfigure(encoding="utf-8", errors="replace")
+
 
 # ── Pretty printing ──────────────────────────────────────────
 def info(msg: str) -> None:

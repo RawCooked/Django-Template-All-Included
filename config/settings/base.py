@@ -71,6 +71,7 @@ THIRD_PARTY_APPS = [
     "rest_framework_simplejwt",
     "rest_framework_simplejwt.token_blacklist",
     "drf_spectacular",
+    "drf_spectacular_sidecar",  # serves Swagger/Redoc assets locally (CSP-friendly)
     "django_filters",
     "corsheaders",
     "axes",
@@ -233,6 +234,11 @@ SPECTACULAR_SETTINGS = {
     "SERVE_INCLUDE_SCHEMA": False,
     "COMPONENT_SPLIT_REQUEST": True,
     "SCHEMA_PATH_PREFIX": r"/api/v[0-9]+",
+    # Serve UI assets from our own domain instead of a CDN so the strict
+    # 'self'-only CSP below doesn't block them (otherwise Swagger renders blank).
+    "SWAGGER_UI_DIST": "SIDECAR",
+    "SWAGGER_UI_FAVICON_HREF": "SIDECAR",
+    "REDOC_DIST": "SIDECAR",
     "TAGS": [
         {"name": "Auth", "description": "Registration, login, password reset."},
         {"name": "Users", "description": "User account management."},
@@ -260,6 +266,7 @@ CSP_SCRIPT_SRC = ("'self'", "'unsafe-inline'")  # Swagger UI
 CSP_IMG_SRC = ("'self'", "data:")
 CSP_FONT_SRC = ("'self'", "data:")
 CSP_CONNECT_SRC = ("'self'",)
+CSP_WORKER_SRC = ("'self'", "blob:")  # Redoc spawns its renderer in a blob: worker
 CSP_FRAME_ANCESTORS = ("'none'",)
 CSP_BASE_URI = ("'self'",)
 CSP_FORM_ACTION = ("'self'",)
